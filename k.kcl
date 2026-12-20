@@ -1,6 +1,6 @@
 package {
     name = "cache_writeback"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0692 K 延迟回写 (数据与存储 / 缓存策略)"
