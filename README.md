@@ -1,6 +1,6 @@
 # k-cache-writeback
 
-K0692 · 延迟回写 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0692 · 延迟回写 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 写回缓存脏页刷盘器，按 max_flush 上限批量回写脏条目并清除脏标记，保持干净条目计数不变。
 
@@ -11,7 +11,7 @@ K0692 · 延迟回写 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_writeback;`：
 
 ```sh
-k add kense-labs/k-cache-writeback --version "^0.1.0"
+k add kense-labs/k-cache-writeback --version "^0.1.1"
 k lock
 k audit
 ```
