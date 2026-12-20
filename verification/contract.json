@@ -1,0 +1,8 @@
+{
+  "scope": "写回缓存脏页刷盘器，按 max_flush 上限批量回写脏条目并清除脏标记，保持干净条目计数不变。",
+  "domain": "最大回写数 0..3 与 3 槽位脏标记全部 8 种组合共 32 组回写。",
+  "mutant": [
+    "        if c.dirty[i] && flushed < max_flush {",
+    "        if c.dirty[i] && flushed <= max_flush {"
+  ]
+}
