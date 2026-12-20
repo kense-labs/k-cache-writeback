@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_writeback_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace cache_writeback;
 
 import std;
-import .internal.core;
+import .internal.cache_writeback_core;
 
 struct WriteBackCache {
     len:           i64     = 0,
@@ -34,6 +34,6 @@ fn flush_dirty(c: WriteBackCache&, max_flush: i64) -> FlushReport {
             flushed += 1;
         }
     }
-    let rem = core::count_dirty(c.dirty[..], c.len);
+    let rem = cache_writeback_core::count_dirty(c.dirty[..], c.len);
     return FlushReport { ok: true, rc: 0, flushed: flushed, remaining_dirty: rem };
 }
