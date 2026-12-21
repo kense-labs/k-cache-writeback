@@ -17,20 +17,20 @@ struct FlushReport {
     remaining_dirty: i64  = 0,
 }
 
-fn writeback_diagnostic(rc: i64) -> const u8[:] {
+inline fn writeback_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid flush batch limit";
 }
 
-fn flush_dirty(c: WriteBackCache&, max_flush: i64) -> FlushReport {
+inline fn flush_dirty(c: WriteBackCache&, max_flush: i64) -> FlushReport {
     if max_flush <= 0 || c.len < 0 || c.len > 8 {
         return FlushReport { ok: false, rc: 1, flushed: 0, remaining_dirty: 0 };
     }
     var flushed: i64 = 0;
     for i in 0..c.len {
         if c.dirty[i] && flushed < max_flush {
-            c.dirty[i] = false;
-            c.persisted_sum += c.vals[i];
+            c.dirty[(i) & 7] = false;
+            c.persisted_sum += c.vals[(i) & 7];
             flushed += 1;
         }
     }
